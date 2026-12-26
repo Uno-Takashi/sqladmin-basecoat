@@ -1,0 +1,96 @@
+{# The frame of every page. Pages without a menu (login, errors) leave the block `sidebar` empty. #}
+{% extends "sqladmin/base.html" %}
+{% from "sqladmin_basecoat/_menu.html" import display_menu %}
+{% block body %}
+<a class="skip-link" href="#content">{{ theme_text("Skip to main content") }}</a>
+{% block sidebar %}
+<aside id="sidebar" class="sidebar d-print-none" data-side="left" data-initial-open="true">
+  <nav aria-label="{{ theme_text('Main navigation') }}" data-menu="{{ admin.base_url }}">
+    <header>
+      <a class="brand" href="{{ url_for('admin:index') }}">
+        {% block brand %}
+        {% if admin.logo_url %}
+        <img src="{{ admin.logo_url }}" width="{{ admin.logo_width }}" height="{{ admin.logo_height }}"
+          class="brand-logo" alt="{{ admin.title }}">
+        {% else %}
+        {{ admin.title }}
+        {% endif %}
+        {% endblock %}
+      </a>
+    </header>
+    <section>
+      <div role="group">
+        {% block sidebar_menu %}{{ display_menu(admin._menu, request) }}{% endblock %}
+      </div>
+    </section>
+    {% block sidebar_footer %}{% endblock %}
+  </nav>
+</aside>
+{% endblock %}
+<div class="page">
+  {% block navbar %}
+  <header class="page-top d-print-none">
+    <button type="button" class="btn btn-ghost btn-icon btn-sm" data-sidebar-toggle aria-controls="sidebar"
+      aria-expanded="true" aria-label="{{ theme_text('Toggle navigation') }}">
+      <i class="lu lu-menu" aria-hidden="true"></i>
+    </button>
+    <div class="header-tools">
+      {% block navbar_extra %}{% endblock %}
+      {% block topbar %}
+      {% if i18n_config.language_switcher and i18n_config.language_switcher | length > 1 %}
+      <div class="dropdown">
+        <button type="button" class="btn btn-ghost btn-sm" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="{{ _('Language') }}: {{ get_locale_display_name(get_locale()) }}">
+          <i class="lu lu-languages" aria-hidden="true"></i>
+          <span>{{ get_locale_display_name(get_locale()) }}</span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+          {% for code in i18n_config.language_switcher %}
+          <a class="dropdown-item{% if code == get_locale() %} active{% endif %}" lang="{{ code | replace('_', '-') }}"
+            {% if code == get_locale() %}aria-current="true"{% endif %}
+            href="{{ request.url.include_query_params(lang=code) }}">{{ get_locale_display_name(code) }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% endblock %}
+      {% if theme_config.color_scheme == "auto" %}
+      <div class="dropdown">
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="{{ theme_text('Colour scheme') }}">
+          <i class="lu lu-sun light-only" aria-hidden="true"></i>
+          <i class="lu lu-moon dark-only" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+          {% for choice, icon, label in [("light", "sun", "Light"), ("dark", "moon", "Dark"), ("auto", "monitor", "System")] %}
+          <button type="button" class="dropdown-item" data-theme-choice="{{ choice }}" aria-pressed="false">
+            <i class="lu lu-{{ icon }}" aria-hidden="true"></i>{{ theme_text(label) }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% block logout %}
+      {% if admin.authentication_backend %}
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('admin:logout') }}" aria-label="{{ _('Logout') }}">
+        <i class="lu lu-log-out" aria-hidden="true"></i><span>{{ _("Logout") }}</span>
+      </a>
+      {% endif %}
+      {% endblock %}
+    </div>
+  </header>
+  {% endblock %}
+  <main id="content" tabindex="-1">
+    {% block main %}
+    <div class="page-header">
+      {% block content_header %}{% include "sqladmin_basecoat/_heading.html" %}{% endblock %}
+    </div>
+    <div class="row row-deck row-cards">
+      {% block content %}{% endblock %}
+      {% block flash %}{% include "sqladmin/flash.html" %}{% endblock %}
+      {% block secret_modal %}{% include "sqladmin/secret_modal.html" %}{% endblock %}
+    </div>
+    {% endblock %}
+  </main>
+</div>
+{% endblock %}
