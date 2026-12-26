@@ -5,7 +5,7 @@ Versioning](https://semver.org/). Only a major version changes what the [public
 interface](https://github.com/Uno-Takashi/sqladmin-basecoat/blob/main/specs/001-basecoat-theme/contracts/public-api.md)
 promises.
 
-## Unreleased
+## 1.0.0 (2026-12-26)
 
 The first version.
 
