@@ -74,24 +74,34 @@ def load(route: Route) -> dict:
 
 
 @pytest.fixture(scope="session")
-def from_cdn() -> Callable[[Route], None]:
-    """Loads each file of the editors once. Without its stylesheet an editor shows axe what it normally hides."""
-    files: dict[str, dict] = {}
-
-    def answer(route: Route) -> None:
-        url = route.request.url
-        if url not in files:
-            files[url] = load(route)
-        route.fulfill(**files[url])
-
-    return answer
+def cdn_files() -> dict[str, dict]:
+    """The files of the editors, by address."""
+    return {}
 
 
 @pytest.fixture
-def watched(browser: Browser, from_cdn):
-    """A new page. Every error on it fails the test, and every file that does not load."""
+def cdn(watched: Page, cdn_files: dict[str, dict]):
+    """Loads each file of the editors once. Without its stylesheet an editor shows axe what it normally hides."""
+
+    def answer(route: Route) -> None:
+        url = route.request.url
+        if url not in cdn_files:
+            cdn_files[url] = load(route)
+        route.fulfill(**cdn_files[url])
+
+    watched.route(re.compile("^https://"), answer)
+    yield
+    watched.wait_for_load_state()
+    watched.unroute_all(behavior="ignoreErrors")
+
+
+@pytest.fixture
+def watched(browser: Browser, server: str):
+    """A new page. Every error on it fails the test, and every file that does not load.
+
+    It needs `server`, because the server has to be there until the page is closed.
+    """
     context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en", reduced_motion="reduce")
-    context.route(re.compile("^https://"), from_cdn)
     page = context.new_page()
     problems: list[str] = []
     page.on("pageerror", lambda error: problems.append(f"{error}"))
@@ -103,7 +113,6 @@ def watched(browser: Browser, from_cdn):
     yield page
     # Closing a page that still loads leaves its scripts without the files they need.
     page.wait_for_load_state()
-    context.unroute_all(behavior="ignoreErrors")
     context.close()
     assert problems == []
 
