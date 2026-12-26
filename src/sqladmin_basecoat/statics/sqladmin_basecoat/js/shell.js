@@ -1,31 +1,41 @@
-// The parts of the shell that Tabler's script does not know: sidebar, colour scheme, password field.
+// The parts of the shell that Tabler's script does not know: sidebar, menu, colour scheme, password field.
 (() => {
   const root = document.documentElement;
-  const sidebar = document.getElementById('sidebar');
-  const toggle = document.querySelector('[data-sidebar-toggle]');
-  const narrow = matchMedia('(width < 768px)');
+
+  const store = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Then the state lasts until the next page.
+    }
+  };
+  // Now, and when the browser goes back to a page that it has kept
+  const onShow = (action) => {
+    action();
+    addEventListener('pageshow', (event) => event.persisted && action());
+  };
 
   // Basecoat's script opens and closes the sidebar. It reads the first state from the attribute.
-  if (sidebar && toggle) {
-    if (root.dataset.sidebar === 'closed') sidebar.dataset.initialOpen = 'false';
+  const setUpSidebar = (toggle, sidebar) => {
+    const narrow = matchMedia('(width < 768px)');
+    const reset = () => (!narrow.matches && root.dataset.sidebar !== 'closed' ? sidebar.open() : sidebar.close());
+
+    sidebar.dataset.initialOpen = root.dataset.sidebar !== 'closed';
+    narrow.addEventListener('change', reset);
+    addEventListener('pageshow', (event) => event.persisted && reset());
     toggle.addEventListener('click', () => {
       sidebar.toggle();
       if (narrow.matches) return;
       root.dataset.sidebar = sidebar.ariaHidden === 'true' ? 'closed' : 'open';
-      try {
-        localStorage.setItem('sqladmin-theme.sidebar', root.dataset.sidebar);
-      } catch {
-        // Then the state lasts until the next page.
-      }
+      store('sqladmin-theme.sidebar', root.dataset.sidebar);
     });
-  }
-  addEventListener('load', () => requestAnimationFrame(() => root.setAttribute('data-ready', '')));
+  };
 
-  // The open categories of the menu, in the place where the script of sqladmin keeps them for its own menu.
-  const menu = document.querySelector('[data-menu]');
-  if (menu) {
+  // The open categories, in the place where the script of sqladmin keeps them for its own menu
+  const setUpMenu = (menu) => {
     const key = `sqladmin:menu:${menu.dataset.menu}`;
     const categories = [...menu.querySelectorAll('[data-menu-category]')];
+    const current = categories.filter((category) => category.open);
     const remembered = () => {
       try {
         const names = JSON.parse(localStorage.getItem(key));
@@ -34,42 +44,56 @@
         return [];
       }
     };
-    const names = remembered();
+
+    onShow(() => {
+      const names = remembered();
+      for (const category of categories) {
+        category.open = current.includes(category) || names.includes(category.dataset.menuCategory);
+      }
+    });
     for (const category of categories) {
-      category.open ||= names.includes(category.dataset.menuCategory);
-      category.addEventListener('toggle', () => {
-        const others = remembered().filter((name) => name !== category.dataset.menuCategory);
-        try {
-          localStorage.setItem(key, JSON.stringify(category.open ? [...others, category.dataset.menuCategory] : others));
-        } catch {
-          // Then the state lasts until the next page.
-        }
+      const name = category.dataset.menuCategory;
+      category.querySelector('summary').addEventListener('click', () => {
+        const others = remembered().filter((other) => other !== name);
+        // The click comes before the change.
+        store(key, JSON.stringify(category.open ? others : [...others, name]));
       });
     }
-  }
+  };
 
-  const choices = document.querySelectorAll('[data-theme-choice]');
-  const mark = () => {
+  const setUpColourScheme = (choices) => {
+    const mark = () => {
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', choice.dataset.themeChoice === root.dataset.theme);
+      }
+    };
+
+    mark();
+    new MutationObserver(mark).observe(root, { attributeFilter: ['data-theme'] });
     for (const choice of choices) {
-      choice.setAttribute('aria-pressed', choice.dataset.themeChoice === root.dataset.theme);
+      choice.addEventListener('click', () => {
+        dispatchEvent(new CustomEvent('sqladmin-theme:color-scheme', { detail: choice.dataset.themeChoice }));
+      });
     }
   };
-  for (const choice of choices) {
-    choice.addEventListener('click', () => {
-      dispatchEvent(new CustomEvent('sqladmin-theme:color-scheme', { detail: choice.dataset.themeChoice }));
-      mark();
-    });
-  }
-  mark();
 
-  for (const button of document.querySelectorAll('[data-password-toggle]')) {
+  const setUpPassword = (button) => {
     button.addEventListener('click', () => {
       const input = document.getElementById(button.getAttribute('aria-controls'));
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
       button.setAttribute('aria-pressed', show);
     });
-  }
+  };
+
+  const toggle = document.querySelector('[data-sidebar-toggle]');
+  const sidebar = document.getElementById('sidebar');
+  const menu = document.querySelector('[data-menu]');
+  if (toggle && sidebar) setUpSidebar(toggle, sidebar);
+  if (menu) setUpMenu(menu);
+  setUpColourScheme(document.querySelectorAll('[data-theme-choice]'));
+  document.querySelectorAll('[data-password-toggle]').forEach(setUpPassword);
+  addEventListener('load', () => requestAnimationFrame(() => root.setAttribute('data-ready', '')));
 })();
 
 // The text in TinyMCE is a page of its own, out of reach of the stylesheets: it gets the colours of its frame.
