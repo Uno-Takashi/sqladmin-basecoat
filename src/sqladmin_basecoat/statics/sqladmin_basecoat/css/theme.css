@@ -236,6 +236,11 @@
     --tblr-border-radius: var(--popover-radius);
   }
 
+  /* The table of the permissions of a group: many checkboxes in one cell */
+  .permission-matrix td {
+    white-space: normal;
+  }
+
   /* Forced colours show no shadow, so the field with the focus needs its line. */
   @media (forced-colors: active) {
     :is(.form-control, .form-select):focus {
