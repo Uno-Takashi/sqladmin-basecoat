@@ -235,6 +235,13 @@
     --tblr-bg-surface: var(--popover);
     --tblr-border-radius: var(--popover-radius);
   }
+
+  /* Forced colours show no shadow, so the field with the focus needs its line. */
+  @media (forced-colors: active) {
+    :is(.form-control, .form-select):focus {
+      outline-style: solid;
+    }
+  }
 }
 
 /* ---- Select2 is in no layer. Its field looks like the others ---- */
@@ -260,6 +267,10 @@
       margin: -0.5rem 0 0 -0.5rem;
       background: var(--foreground);
       opacity: 0.5;
+
+      @media (forced-colors: active) {
+        background: CanvasText;
+      }
     }
   }
 }
@@ -514,5 +525,30 @@
         display: none;
       }
     }
+  }
+
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+    /* The menu is not on paper, so it needs no column. */
+    .sidebar + * {
+      margin: 0;
+    }
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+    }
+  }
+}
+
+/* ---- Users who asked their system for less motion. Outside of the layers, so that it covers all of them ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::details-content {
+    transition-duration: 0s !important;
   }
 }
