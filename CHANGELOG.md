@@ -13,6 +13,10 @@ promises.
   follow a choice in another window
 - The menu only remembers the categories that somebody opened, not the one of the open page
 - On a phone, the menu no longer opens by itself after the phone was turned twice
+- A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
+  light colours
+- With the contrast themes of Windows, icons, switches and the focus of a field can be seen
+- Nothing slides for users who asked their system for less motion
 
 ## 1.0.0 (2026-12-26)
 
