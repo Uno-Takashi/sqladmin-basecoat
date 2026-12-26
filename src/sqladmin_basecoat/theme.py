@@ -69,7 +69,7 @@ class BasecoatTheme:
         Templates and static files of the project still win over those of the theme.
 
         Raises:
-            ThemeError: `admin` has a theme already, this one or one in another design.
+            ThemeError: `admin` has a theme already, or does not load the templates of sqladmin.
         """
         names = admin.templates.env.globals
         if "theme_config" in names:
