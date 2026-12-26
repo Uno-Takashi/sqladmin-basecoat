@@ -39,6 +39,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/sqladmin-basecoat/tree/main/docs"
+Preview = "https://uno-takashi.github.io/sqladmin-basecoat/"
 Changelog = "https://github.com/Uno-Takashi/sqladmin-basecoat/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/sqladmin-basecoat"
 Issues = "https://github.com/Uno-Takashi/sqladmin-basecoat/issues"
