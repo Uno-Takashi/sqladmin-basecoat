@@ -4,6 +4,7 @@
 """
 
 import os
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -11,7 +12,7 @@ from collections.abc import Callable
 import pytest
 import uvicorn
 from app import build_app
-from playwright.sync_api import Browser, ConsoleMessage, Page, Response, expect, sync_playwright
+from playwright.sync_api import Browser, ConsoleMessage, Error, Page, Response, Route, expect, sync_playwright
 
 BROWSER = os.environ.get("E2E_BROWSER", "chromium")
 # Milliseconds. Several of the others at once are slow.
@@ -56,10 +57,41 @@ def is_missing(answer: Response) -> bool:
     return answer.status >= 400 and answer.request.resource_type != "document"
 
 
+def load(route: Route) -> dict:
+    for _ in range(4):
+        try:
+            answer = route.fetch()
+            break
+        except Error as error:
+            failure = error
+    else:
+        raise failure
+    # The body is no longer compressed.
+    headers = {
+        name: value for name, value in answer.headers.items() if name not in ("content-encoding", "content-length")
+    }
+    return {"status": answer.status, "headers": headers, "body": answer.body()}
+
+
+@pytest.fixture(scope="session")
+def from_cdn() -> Callable[[Route], None]:
+    """Loads each file of the editors once. Without its stylesheet an editor shows axe what it normally hides."""
+    files: dict[str, dict] = {}
+
+    def answer(route: Route) -> None:
+        url = route.request.url
+        if url not in files:
+            files[url] = load(route)
+        route.fulfill(**files[url])
+
+    return answer
+
+
 @pytest.fixture
-def watched(browser: Browser):
+def watched(browser: Browser, from_cdn):
     """A new page. Every error on it fails the test, and every file that does not load."""
     context = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en", reduced_motion="reduce")
+    context.route(re.compile("^https://"), from_cdn)
     page = context.new_page()
     problems: list[str] = []
     page.on("pageerror", lambda error: problems.append(f"{error}"))
@@ -71,6 +103,7 @@ def watched(browser: Browser):
     yield page
     # Closing a page that still loads leaves its scripts without the files they need.
     page.wait_for_load_state()
+    context.unroute_all(behavior="ignoreErrors")
     context.close()
     assert problems == []
 
