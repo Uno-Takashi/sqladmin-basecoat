@@ -8,6 +8,11 @@ promises.
 ## Unreleased
 
 - The links and buttons on the page of a record can be clicked. A closed dialog was above them, so only the keyboard worked
+- Light and Dark work in a browser that refuses to store the choice
+- A page to which one goes back has the colour scheme and the menu that were chosen since. The buttons for the colour scheme also
+  follow a choice in another window
+- The menu only remembers the categories that somebody opened, not the one of the open page
+- On a phone, the menu no longer opens by itself after the phone was turned twice
 
 ## 1.0.0 (2026-12-26)
 
