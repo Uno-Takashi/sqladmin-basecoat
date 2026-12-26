@@ -14,8 +14,8 @@ from app import build_app
 from playwright.sync_api import Browser, ConsoleMessage, Page, Response, expect, sync_playwright
 
 BROWSER = os.environ.get("E2E_BROWSER", "chromium")
-# Milliseconds. Several Firefoxes at once are slow.
-PATIENCE = 20_000 if BROWSER == "firefox" else 8_000
+# Milliseconds. Several of the others at once are slow.
+PATIENCE = 8_000 if BROWSER == "chromium" else 20_000
 expect.set_options(timeout=PATIENCE)
 
 
