@@ -7,7 +7,7 @@ name = "sqladmin-basecoat"
 dynamic = ["version", "readme"]
 description = "A theme for sqladmin built on Basecoat, with eight styles, light and dark"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Uno-Takashi" }]
 requires-python = ">=3.10"
 # The upper limit follows the templates of sqladmin, which change in minor versions.

@@ -12,6 +12,11 @@ updates:
     schedule: { interval: monthly }
     cooldown: { default-days: 1 }
     commit-message: { prefix: build }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: monthly }
+    cooldown: { default-days: 1 }
+    commit-message: { prefix: build }
   - package-ecosystem: devcontainers
     directory: /
     schedule: { interval: monthly }
