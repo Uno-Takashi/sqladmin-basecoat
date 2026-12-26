@@ -37,7 +37,9 @@ def e2e(session: nox.Session, browser: str) -> None:
     """The scripts of sqladmin and of the theme in the engines of Chrome, Firefox and Safari."""
     install(session, "test", "e2e")
     session.run("playwright", "install", *(["--with-deps"] if "CI" in os.environ else []), "--only-shell", browser)
-    session.run("pytest", "tests/e2e", "-n", "4", "--dist", "loadgroup", *session.posargs, env={"E2E_BROWSER": browser})
+    # As many browsers as there are cores: with more of them, WebKit needs ten seconds for a page.
+    workers = ["-n", "auto", "--maxprocesses", "4", "--dist", "loadgroup"]
+    session.run("pytest", "tests/e2e", *workers, *session.posargs, env={"E2E_BROWSER": browser})
 
 
 @nox.session(python="3.14")
