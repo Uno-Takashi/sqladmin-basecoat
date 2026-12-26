@@ -23,6 +23,7 @@ promises.
   `ModelView` keeps its title
 - In windows of 769 to about 1100 pixels, nothing above or below a list sticks out of its card or lies under the filters
 - All checkboxes in the table of the permissions of a group can be seen without scrolling
+- A screen reader says that "prev" and "next" are disabled when there is no such page
 
 ## 1.0.0 (2026-12-26)
 

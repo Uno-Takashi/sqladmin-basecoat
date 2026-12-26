@@ -1,4 +1,5 @@
-// The parts of the shell that Tabler's script does not know: sidebar, menu, colour scheme, password field.
+// The parts of the shell that Tabler's script does not know: sidebar, menu, colour scheme, password field,
+// pages of a list.
 (() => {
   const root = document.documentElement;
 
@@ -93,6 +94,10 @@
   if (menu) setUpMenu(menu);
   setUpColourScheme(document.querySelectorAll('[data-theme-choice]'));
   document.querySelectorAll('[data-password-toggle]').forEach(setUpPassword);
+  // "prev" on the first page and "next" on the last one
+  for (const link of document.querySelectorAll('.page-item.disabled > .page-link')) {
+    link.setAttribute('aria-disabled', 'true');
+  }
   addEventListener('load', () => requestAnimationFrame(() => root.setAttribute('data-ready', '')));
 })();
 
