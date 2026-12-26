@@ -5,6 +5,10 @@ Versioning](https://semver.org/). Only a major version changes what the [public
 interface](https://github.com/Uno-Takashi/sqladmin-basecoat/blob/main/specs/001-basecoat-theme/contracts/public-api.md)
 promises.
 
+## Unreleased
+
+- The links and buttons on the page of a record can be clicked. A closed dialog was above them, so only the keyboard worked
+
 ## 1.0.0 (2026-12-26)
 
 The first version.
