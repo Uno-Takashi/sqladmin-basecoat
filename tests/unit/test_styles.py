@@ -24,7 +24,8 @@ def test_only_tokens_of_tabler_are_read(name):
 
 
 def test_every_token_is_defined():
-    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)", read(name))}
+    """One with a value for the other case may be missing."""
+    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)\s*\)", read(name))}
     assert used - set(re.findall(r"(--tblr-[\w-]+)\s*:", read("tokens.css"))) == set()
 
 

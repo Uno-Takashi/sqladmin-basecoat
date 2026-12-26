@@ -1,6 +1,5 @@
-/* The widgets of other projects, against Tabler's tokens: Select2, flatpickr, the JSON viewer and editor, ApexCharts and
-   TinyMCE. Their own stylesheets are in no layer, so this one is in none either, and has to be linked after them. The
-   rules for Select2 come from django-oat-admin. */
+/* Select2, flatpickr, the JSON viewer and editor, ApexCharts and TinyMCE, with Tabler's tokens. Their own stylesheets are
+   in no layer, so this one is in none either, and has to be linked after them. */
 .select2-container--default.select2-container {
   min-inline-size: 0;
 
