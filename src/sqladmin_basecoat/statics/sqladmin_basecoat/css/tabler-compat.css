@@ -1027,7 +1027,7 @@
 
 }
 
-/* ---- Spans that `Breakpoints` of a widget can ask for ---- */
+/* ---- Columns with a width of their own from a width of the window on ---- */
 @layer compat {
   .col-1 { --_n: 1; } .col-2 { --_n: 2; } .col-3 { --_n: 3; } .col-4 { --_n: 4; }
   .col-5 { --_n: 5; } .col-6 { --_n: 6; } .col-7 { --_n: 7; } .col-8 { --_n: 8; }

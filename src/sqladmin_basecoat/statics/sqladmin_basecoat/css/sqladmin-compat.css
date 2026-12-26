@@ -1,6 +1,6 @@
 /* The class names of Tabler and Bootstrap that sqladmin uses and `tabler-compat.css` does not have. The same rules hold
-   here: only `--tblr-*` tokens, in the layers `compat` and
-   `compat-utilities`. Each name of a class is styled in one of the two files. */
+   here: only `--tblr-*` tokens, in the layers `compat` and `compat-utilities`. Each name of a class is styled in one of
+   the two files. */
 @layer compat {
   /* ---- Buttons ---- */
   :is(.btn-blue, .btn-green) {
