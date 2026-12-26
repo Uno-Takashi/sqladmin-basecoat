@@ -79,7 +79,7 @@ CI builds the preview in all languages and keeps it as the artifact `preview`. O
 `theme.po` by hand and compile them:
 
 ```bash
-uv run pybabel compile -d src/sqladmin_basecoat/translations -D theme -l de
+uv run pybabel compile -d src/sqladmin_basecoat/translations -D theme
 ```
 
 A test names every text without a translation, and fails when a compiled file is out of date.
