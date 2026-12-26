@@ -71,7 +71,7 @@ uv run python scripts/build_preview.py build/preview --languages en ja
 
 Open `build/preview/index.html`. The bar in the corner changes the style. What needs a server, such as saving, says so.
 CI builds the preview in all languages and keeps it as the artifact `preview`. On `main` it also publishes it on
-[GitHub Pages](https://uno-takashi.github.io/sqladmin-basecoat/), once the repository is public.
+[GitHub Pages](https://uno-takashi.github.io/sqladmin-basecoat/).
 
 ## Translations
 

@@ -1,11 +1,15 @@
 # sqladmin-basecoat
 
 [![CI](https://github.com/Uno-Takashi/sqladmin-basecoat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Uno-Takashi/sqladmin-basecoat/actions/workflows/ci.yml?query=branch%3Amain)
+[![PyPI](https://img.shields.io/pypi/v/sqladmin-basecoat)](https://pypi.org/project/sqladmin-basecoat/)
 
 A theme for [sqladmin](https://github.com/smithyhq/sqladmin), the admin for SQLAlchemy models in FastAPI and Starlette
 applications, in the design of [Basecoat](https://basecoatui.com), which brings the looks of shadcn/ui to plain HTML.
 
 ![A list with filters and a menu](docs/images/list.png)
+
+**[Look at the preview](https://uno-takashi.github.io/sqladmin-basecoat/)**: the example as static pages, in all eight
+styles and all languages of sqladmin.
 
 - **One line.** `BasecoatTheme().install(admin)`. Views, forms, actions, login and permissions stay as they are.
 - **Eight styles.** All those of Basecoat: vega, nova, maia, lyra, mira, luma, sera and rhea.
@@ -17,10 +21,8 @@ applications, in the design of [Basecoat](https://basecoatui.com), which brings 
 
 ## Installation
 
-**Not released yet.** Install it from this repository:
-
 ```bash
-pip install git+ssh://git@github.com/Uno-Takashi/sqladmin-basecoat
+pip install sqladmin-basecoat
 ```
 
 Install the theme on the admin:
