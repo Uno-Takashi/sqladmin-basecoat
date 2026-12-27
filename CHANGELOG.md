@@ -29,6 +29,13 @@ promises.
 - The entries in the menus of the JSON editor have no box in another colour
 - The focus on the button that closes a dialog or a message can be seen
 - The page does not scroll by itself for users who asked their system for less motion
+- With a light accent such as `lime` or `amber`, the text of a button under the pointer can be read, as with every accent
+- With a colour such as `yellow` as the base, quiet text can be read
+- The text of the button "Delete" can be read better in the dark scheme, and the icon to copy a value with every accent
+- In own templates, buttons such as `btn-success` and `btn-outline-danger` have the colour of their name. The text of `btn-success`
+  could not be seen
+- A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`
+- An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 - Python 3.15 is supported
 
 ## 1.0.0 (2026-12-26)

@@ -9,11 +9,12 @@
   --warning: oklch(0.47 0.11 62);
   --info: oklch(0.46 0.16 255);
   --link: var(--primary);
+  --primary-hover: color-mix(in oklab, var(--primary) 80%, transparent);
   --header-height: 3.5rem;
 }
 .dark {
   --muted-foreground: oklch(0.74 0 0);
-  --destructive-text: var(--destructive);
+  --destructive-text: color-mix(in oklab, var(--destructive) 70%, white);
   --success: oklch(0.8 0.15 152);
   --warning: oklch(0.83 0.14 80);
   --info: oklch(0.78 0.12 250);
@@ -45,6 +46,7 @@
 
   --tblr-primary: var(--primary);
   --tblr-primary-fg: var(--primary-foreground);
+  --tblr-primary-hover: var(--primary-hover);
   --tblr-secondary: var(--muted-foreground);
   --tblr-success: var(--success);
   --tblr-warning: var(--warning);
