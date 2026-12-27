@@ -35,4 +35,4 @@ Each phase is one or two pull requests.
 - [x] T012 README, docs/ and pictures
 - [x] T013 Package check in scripts/check_package.py
 - [x] T014 Preview as static pages in scripts/build_preview.py, on GitHub Pages
-- [ ] T015 Release workflow and project skills
+- [x] T015 Release workflow
