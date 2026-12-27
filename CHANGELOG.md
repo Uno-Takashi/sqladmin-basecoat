@@ -5,7 +5,7 @@ Versioning](https://semver.org/). Only a major version changes what the [public
 interface](https://github.com/Uno-Takashi/sqladmin-basecoat/blob/main/specs/001-basecoat-theme/contracts/public-api.md)
 promises.
 
-## Unreleased
+## 1.1.0 (2026-12-27)
 
 - The links and buttons on the page of a record can be clicked. A closed dialog was above them, so only the keyboard worked
 - Light and Dark work in a browser that refuses to store the choice
