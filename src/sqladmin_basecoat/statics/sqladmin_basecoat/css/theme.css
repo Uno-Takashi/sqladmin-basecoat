@@ -404,6 +404,11 @@
   [data-sidebar-toggle][aria-expanded="true"]:not(:hover) {
     background-color: transparent;
   }
+  /* Basecoat's script takes the entries of a closed category for visible ones, and the Tab key would stop there. */
+  #sidebar details:not([open]) > ul {
+    visibility: hidden;
+    transition: visibility 150ms;
+  }
   .sidebar > nav li > :is(a, details > summary) > i {
     --fa-width: 1rem;
 
@@ -417,10 +422,15 @@
       font-size: 0.8125rem;
     }
   }
-  /* Forced colours leave out shadows and backgrounds: edges, the current entry, the arrow of a category and the focus. */
+  /* Forced colours leave out shadows and backgrounds: edges, what is current, the arrow of a category and the focus. */
   @media (forced-colors: active) {
     :is(.card, .dropdown-menu, .modal-content) {
       outline: 1px solid;
+    }
+    .page-item.active > .page-link {
+      color: HighlightText;
+      background-color: Highlight;
+      forced-color-adjust: none;
     }
     #sidebar a[aria-current="page"] {
       border-inline-start: 0.25rem solid Highlight;

@@ -149,6 +149,17 @@ def test_the_drawer_closes_by_a_click_on_a_link(phone):
     expect(toggle).to_have_attribute("aria-expanded", "false")
 
 
+def test_the_tab_key_reaches_every_entry_of_the_drawer(phone):
+    page, toggle, _ = phone
+    toggle.click()
+    names = [name.strip() for name in page.locator("#sidebar :is(a, summary):visible").all_text_contents()]
+    reached = []
+    for _ in names:
+        page.keyboard.press("Tab")
+        reached.append(page.evaluate("document.activeElement.textContent.trim()"))
+    assert sorted(reached) == sorted(names)
+
+
 def test_the_drawer_is_closed_after_turning_the_phone(phone):
     page, toggle, link = phone
     toggle.click()
