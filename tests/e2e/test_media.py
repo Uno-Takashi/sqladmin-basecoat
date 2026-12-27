@@ -15,7 +15,7 @@ def only(page: Page, *browsers: str) -> None:
 
 def test_the_menu_and_the_top_bar_are_not_on_paper(goto):
     page = goto("book/list")
-    parts = [page.locator("#sidebar"), page.get_by_role("button", name="Toggle navigation")]
+    parts = [page.locator("#sidebar nav"), page.get_by_role("button", name="Toggle navigation")]
     for part in parts:
         expect(part).to_be_visible()
     page.emulate_media(media="print")
