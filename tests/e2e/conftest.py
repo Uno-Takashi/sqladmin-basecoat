@@ -8,7 +8,7 @@ import re
 import threading
 import time
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 
 import pytest
 import uvicorn
@@ -133,6 +133,17 @@ def watched(browser: Browser, server: str):
     assert problems == []
 
 
+@pytest.fixture
+def use_style(watched: Page) -> Callable[[str], None]:
+    """`use_style("sera")` shows the open page in this style."""
+    script = """(style) => new Promise((done) => {
+        const link = document.querySelector('link[href*="/css/styles/"]');
+        link.onload = done;
+        link.href = link.href.replace(/[a-z]+(?=[.]css)/, style);
+    })"""
+    return lambda style: watched.evaluate(script, style)
+
+
 def signed_in(page: Page, server: str) -> Callable[..., Page]:
     page.goto(f"{server}/admin/login")
     page.fill("[name=username]", "admin")
@@ -151,6 +162,13 @@ def signed_in(page: Page, server: str) -> Callable[..., Page]:
 def goto(watched: Page, server: str) -> Callable[..., Page]:
     """`goto("book/list")` opens a page of the admin as the user "admin"."""
     return signed_in(watched, server)
+
+
+@pytest.fixture
+def open_admin(watched: Page):
+    """`goto = open_admin(title="Library")` starts the example with these options."""
+    with ExitStack() as stack:
+        yield lambda **options: signed_in(watched, stack.enter_context(running(build_app(**options))))
 
 
 @pytest.fixture
