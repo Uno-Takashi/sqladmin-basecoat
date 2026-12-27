@@ -1,7 +1,9 @@
 import re
+from pathlib import Path
 
 import pytest
 
+import sqladmin_basecoat
 from sqladmin_basecoat.domain._palettes import PALETTES
 from sqladmin_basecoat.domain.colors import contrast, css_color, mix
 from sqladmin_basecoat.domain.errors import ThemeError
@@ -62,6 +64,16 @@ def test_accent_sets_primary_in_both_modes():
     assert theme.light["primary"] == PALETTES["blue"]["600"]
     assert theme.dark["primary"] == PALETTES["blue"]["500"]
     assert theme.light["ring"] == theme.light["primary"]
+    # A text is a step of the same scale, if that can be read.
+    assert theme.light["primary-foreground"] == PALETTES["blue"]["50"]
+    assert theme.dark["primary-foreground"] == "#000000"
+
+
+@pytest.mark.parametrize("name", sorted(PALETTES))
+def test_every_value_is_a_colour(name):
+    theme = build_theme(accent=name, base=name)
+    for value in [*theme.light.values(), *theme.dark.values()]:
+        assert css_color(value) == value
 
 
 @pytest.mark.parametrize("accent", sorted(PALETTES))
@@ -69,6 +81,21 @@ def test_accent_sets_primary_in_both_modes():
 def test_text_on_the_accent_is_readable(accent, mode):
     tokens = getattr(build_theme(accent=accent), mode)
     assert contrast(tokens["primary"], tokens["primary-foreground"]) >= 4.5
+
+
+def test_a_base_replaces_every_grey_of_basecoat():
+    file = Path(sqladmin_basecoat.__file__).parent / "statics/sqladmin_basecoat/css/styles/vega.css"
+    colors: dict[str, list[str]] = {}
+    for name, lightness, rest in re.findall(r"--([\w-]+): oklch\(([\d.]+) ([^)]+)\)", file.read_text(encoding="utf-8")):
+        colors.setdefault(name, []).append(f"oklch({100 * float(lightness):g}% {rest})")
+    others = {"primary", "primary-foreground", "ring", "destructive"}
+    others |= {"sidebar-primary", "sidebar-primary-foreground", "sidebar-ring"}
+    theme = build_theme(base="slate")
+    assert theme.light.keys() == theme.dark.keys() == colors.keys() - others
+    for name in theme.light:
+        for tokens, color in zip((theme.light, theme.dark), colors[name], strict=True):
+            # A line that one can see through has another colour on each surface.
+            assert "/" in color or contrast(tokens[name], color) < 1.5, name
 
 
 def test_base_sets_everything_but_primary():
