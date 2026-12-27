@@ -24,6 +24,10 @@
     sidebar.dataset.initialOpen = root.dataset.sidebar !== 'closed';
     narrow.addEventListener('change', reset);
     addEventListener('pageshow', (event) => event.persisted && reset());
+    // The page behind the open drawer is out of reach. Basecoat's script sets the attribute with every change.
+    new MutationObserver(() => {
+      document.getElementById('content').inert = narrow.matches && sidebar.ariaHidden === 'false';
+    }).observe(sidebar, { attributeFilter: ['aria-hidden'] });
     toggle.addEventListener('click', () => {
       sidebar.toggle();
       if (narrow.matches) return;
