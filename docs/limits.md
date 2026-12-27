@@ -16,7 +16,7 @@
 |---|---|
 | Class names of Tabler and Bootstrap that sqladmin does not use itself | An own stylesheet, with the [tokens](options.md#tokens) of the theme |
 | The class names of Basecoat | See [How it works](how-it-works.md#basecoats-rules-on-tablers-markup). In own templates, use those of sqladmin, such as `btn btn-primary` |
-| A colour for every name of Tabler on a `badge` | `bg-primary`, `bg-success`, `bg-danger`, `bg-blue`, `text-bg-primary`, `text-bg-success`, `text-bg-warning` and `text-bg-danger` have one. The others, such as `bg-green`, are shown as a grey badge |
+| A colour for every name of Tabler on a `badge` | `bg-primary`, `bg-success`, `bg-danger`, `bg-blue`, `text-bg-primary`, `text-bg-success`, `text-bg-warning` and `text-bg-danger` have one. `text-bg-secondary`, `text-bg-info`, `text-bg-light` and `text-bg-dark` have that of a link. The others, such as `bg-green`, are shown as a grey badge |
 | Languages that are written from right to left | sqladmin has none and never sets `dir`. Not tested |
 | A strict Content Security Policy | sqladmin itself has scripts and styles in its pages |
 

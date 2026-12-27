@@ -44,10 +44,10 @@ promises.
 - In own templates, buttons such as `btn-success` and `btn-outline-danger` have the colour of their name. The text of `btn-success`
   could not be seen
 - In own pages, a `badge` with `bg-success`, `bg-danger`, `text-bg-success`, `text-bg-warning` or `text-bg-danger` has a text in
-  the colour of its name, and one with `bg-blue` or `text-bg-primary` in that of a link. It could not be read with some of
-  them, and with none in the style `sera`
-- A `badge` with a name of Tabler, such as `bg-success` or `bg-green`, can also be read with `text-white` or `text-dark`, and
-  `text-white` on a background of your own is white in the dark scheme too
+  the colour of its name, and one with `bg-blue` or `text-bg-primary` in that of a link. In the style `sera` those with
+  `text-bg-` could not be read, in the other styles those with `bg-`
+- A `badge` with a name of Tabler, such as `bg-success` or `bg-green`, can also be read with `text-white`, `text-light` or
+  `text-dark`, and `text-white` on a background of your own is white in the dark scheme too
 - A text in the block `sidebar_footer` has the size and the edge of the menu, and a title that is too long ends with dots
 - The buttons below a form are as wide as their texts. In long languages one covered another, or was wider than a phone
 - A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`
