@@ -313,7 +313,7 @@
   .skip-link {
     position: fixed;
     inset: 0.5rem auto auto 0.5rem;
-    z-index: 50;
+    z-index: 1030;
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
     background-color: var(--background);
@@ -417,8 +417,11 @@
       font-size: 0.8125rem;
     }
   }
-  /* Forced colours leave out shadows and backgrounds: the current entry, the arrow of a category and the focus. */
+  /* Forced colours leave out shadows and backgrounds: edges, the current entry, the arrow of a category and the focus. */
   @media (forced-colors: active) {
+    :is(.card, .dropdown-menu, .modal-content) {
+      outline: 1px solid;
+    }
     #sidebar a[aria-current="page"] {
       border-inline-start: 0.25rem solid Highlight;
     }
@@ -426,7 +429,7 @@
       background-color: CanvasText;
       forced-color-adjust: none;
     }
-    :is(.brand, .form-check-input):focus-visible {
+    :is(.brand, .breadcrumb a, .form-check-input):focus-visible {
       outline: 2px solid;
     }
     /* Basecoat draws the line of the focus round every entry of a menu. */

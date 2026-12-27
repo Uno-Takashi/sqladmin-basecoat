@@ -16,7 +16,9 @@ promises.
 - A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
   light colours
 - With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, and the focus of
-  every control can be seen. The entries of a menu no longer look as if each one had the focus
+  every control can be seen, and cards, open menus and dialogs have an edge. The entries of a menu no longer look as if each
+  one had the focus
+- The link to skip the navigation, the first stop of the Tab key, is no longer behind the menu
 - Nothing slides for users who asked their system for less motion
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
   templates of sqladmin is a `ThemeError`
