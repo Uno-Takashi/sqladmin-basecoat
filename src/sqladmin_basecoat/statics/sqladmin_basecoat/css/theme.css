@@ -417,6 +417,23 @@
       font-size: 0.8125rem;
     }
   }
+  /* Forced colours leave out shadows and backgrounds: the current entry, the arrow of a category and the focus. */
+  @media (forced-colors: active) {
+    #sidebar a[aria-current="page"] {
+      border-inline-start: 0.25rem solid Highlight;
+    }
+    #sidebar summary::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+    :is(.brand, .form-check-input):focus-visible {
+      outline: 2px solid;
+    }
+    /* Basecoat draws the line of the focus round every entry of a menu. */
+    :is(#sidebar li :is(a, summary), .dropdown-item):not(:focus-visible) {
+      outline: none;
+    }
+  }
   /* The state is known before the scripts run, so the page does not jump. */
   .sidebar:not([data-sidebar-initialized]) {
     @media (width < 48rem) {

@@ -15,7 +15,8 @@ promises.
 - On a phone, the menu no longer opens by itself after the phone was turned twice
 - A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
   light colours
-- With the contrast themes of Windows, icons, switches and the focus of a field can be seen
+- With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, and the focus of
+  every control can be seen. The entries of a menu no longer look as if each one had the focus
 - Nothing slides for users who asked their system for less motion
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
   templates of sqladmin is a `ThemeError`

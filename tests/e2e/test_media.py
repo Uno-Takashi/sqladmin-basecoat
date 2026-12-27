@@ -92,6 +92,7 @@ def forced(goto):
     ("place", "icon"),
     [
         ("[data-sidebar-toggle]", " i"),
+        ("#sidebar summary", "::after"),
         ("td:has(> i)", " i"),
         ("td a", " i"),
         (".dropdown-toggle", "::after"),
@@ -136,6 +137,28 @@ def test_the_focus_of_a_field_can_be_seen_in_forced_colours(forced, path, field)
     seen = page.screenshot()
     page.locator(field).focus()
     assert page.screenshot() != seen
+
+
+def test_the_current_entry_of_the_menu_can_be_seen_in_forced_colours(forced):
+    page = forced("book/list")
+    entry = page.locator("#sidebar a[aria-current=page]")
+    edge = {**entry.bounding_box(), "width": 4}
+    current = page.screenshot(clip=edge)
+    entry.evaluate("(entry) => entry.removeAttribute('aria-current')")
+    assert page.screenshot(clip=edge) != current
+
+
+def test_only_the_entry_with_the_focus_has_a_line_in_forced_colours(forced):
+    page = forced("book/list")
+    page.locator(".dropdown-toggle").first.click()
+    page.keyboard.press("Tab")
+    line = "(entry) => getComputedStyle(entry).outlineStyle"
+    for place in ("#sidebar a:not(.brand)", "#sidebar summary", ".dropdown-menu.show .dropdown-item"):
+        entry = page.locator(place).first
+        page.evaluate("document.activeElement.blur()")
+        assert entry.evaluate(line) == "none"
+        entry.focus()
+        assert entry.evaluate(line) == "solid"
 
 
 def test_nothing_moves_for_users_who_want_less_motion(goto):
