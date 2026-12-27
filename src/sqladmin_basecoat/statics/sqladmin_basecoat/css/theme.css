@@ -550,6 +550,9 @@
 
 /* ---- Users who asked their system for less motion. Outside of the layers, so that it covers all of them ---- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   *,
   ::before,
   ::after,
