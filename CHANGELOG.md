@@ -13,7 +13,7 @@ promises.
   follow a choice in another window
 - The menu only remembers the categories that somebody opened, not the one of the open page
 - On a phone, the menu no longer opens by itself after the phone was turned twice, and the Tab key no longer stops at a closed
-  category
+  category. A screen reader no longer reads the page behind the open menu
 - A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
   light colours
 - With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, the number of the page,
