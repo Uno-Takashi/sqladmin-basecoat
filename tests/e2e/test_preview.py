@@ -49,6 +49,7 @@ def test_pages_and_language(books):
     expect(books.locator("tbody tr")).to_have_count(10)
     books.get_by_role("link", name="2", exact=True).click()
     expect(books.locator("tbody tr").first).to_contain_text("A Wizard of Earthsea")
+    books.wait_for_load_state()
     page = books.url.rpartition("/en/")[2]
     books.get_by_role("button", name="Language").click()
     books.get_by_role("link", name="Deutsch").click()
@@ -75,6 +76,7 @@ def test_the_style_is_kept(books):
 
 def test_relations_answer(books):
     books.get_by_role("link", name="New Book").click()
+    books.wait_for_url("**/book/create/index.html")
     books.click("#author + .select2-container .select2-selection")
     books.locator(".select2-dropdown .select2-search__field").fill("octavia")
     expect(books.locator(".select2-results__option")).to_have_text(["Octavia E. Butler"])
@@ -90,6 +92,7 @@ def test_searching_and_saving_need_a_server(books, status):
     books.get_by_role("button", name="Search").click()
     expect(status).to_contain_text(MISSING)
     books.get_by_role("link", name="New Book").click()
+    books.wait_for_url("**/book/create/index.html")
     expect(status).to_be_empty()
     books.get_by_label("Title").fill("A new book")
     books.get_by_role("button", name="Save", exact=True).click()
@@ -121,5 +124,6 @@ def test_actions_need_a_server(books, status, action):
 
 def test_sign_out_and_in(page):
     page.get_by_role("link", name="Logout").click()
+    page.wait_for_url("**/login/index.html")
     page.get_by_role("button", name="Login").click()
     expect(page).to_have_url(re.compile("/en/admin/index.html$"))
