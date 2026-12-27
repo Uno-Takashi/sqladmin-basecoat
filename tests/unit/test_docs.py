@@ -10,8 +10,9 @@ from pathlib import Path
 import pytest
 
 import sqladmin_basecoat
-from sqladmin_basecoat import BasecoatTheme
+from sqladmin_basecoat import BasecoatTheme, ThemeError
 from sqladmin_basecoat.domain._palettes import PALETTES
+from sqladmin_basecoat.domain.colors import css_color
 
 ROOT = Path(__file__).parents[2]
 DOCUMENTS = [ROOT / "README.md", ROOT / "CHANGELOG.md", *sorted((ROOT / "docs").glob("*.md"))]
@@ -96,3 +97,17 @@ def test_every_public_name_is_described():
     names = {re.split(r"[(<]\w+[)>]", name)[0] for row in rows for name in re.findall(r"`(.+?)`", row)}
     assert len(names) > 10
     assert [name for name in sorted(names) if name not in documents] == []
+
+
+def test_the_notations_of_a_colour():
+    pattern = r"^A value is (.*?)\. Anything else, (.*?), raises"
+    [(accepted, refused)] = re.findall(pattern, text("options.md"), re.MULTILINE | re.DOTALL)
+    examples = {"var": "--primary", "color": "srgb 1 0 0"}
+    accepted, refused = (re.findall(r"`([\w-]+)\(\)`", names) for names in (accepted, refused))
+    assert accepted
+    assert refused
+    for name in accepted:
+        assert css_color(f"{name}({examples.get(name, '10 20 30')})")
+    for name in refused:
+        with pytest.raises(ThemeError):
+            css_color(f"{name}(red, blue)")

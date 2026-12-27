@@ -17,8 +17,8 @@ promises.
 - A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
   light colours
 - With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, the number of the page,
-  and the focus of every control can be seen, and cards, open menus and dialogs have an edge. The entries of a menu no longer look as if each
-  one had the focus
+  and the focus of every control can be seen, and cards, open menus and dialogs have an edge. The entries of a menu no longer
+  look as if each one had the focus
 - The link to skip the navigation, the first stop of the Tab key, is no longer behind the menu
 - Nothing slides for users who asked their system for less motion
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
@@ -40,6 +40,10 @@ promises.
 - The text of the button "Delete" can be read better in the dark scheme, and the icon to copy a value with every accent
 - In own templates, buttons such as `btn-success` and `btn-outline-danger` have the colour of their name. The text of `btn-success`
   could not be seen
+- In own pages, a `badge` with `bg-success`, `bg-danger`, `bg-blue` or one of the `text-bg-*` classes has a text in the colour of
+  its name. It could not be read with some of them, and with none in the style `sera`
+- A text in the block `sidebar_footer` has the size and the edge of the menu, and a title that is too long ends with dots
+- The buttons below a form are as wide as their texts. In long languages one covered another, or was wider than a phone
 - A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`
 - An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 - Python 3.15 is supported

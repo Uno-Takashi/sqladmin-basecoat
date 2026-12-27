@@ -13,7 +13,7 @@
         <img src="{{ admin.logo_url }}" width="{{ admin.logo_width }}" height="{{ admin.logo_height }}"
           class="brand-logo" alt="{{ admin.title }}">
         {% else %}
-        {{ admin.title }}
+        <span>{{ admin.title }}</span>
         {% endif %}
         {% endblock %}
       </a>
@@ -23,7 +23,7 @@
         {% block sidebar_menu %}{{ display_menu(admin._menu, request) }}{% endblock %}
       </div>
     </section>
-    {% block sidebar_footer %}{% endblock %}
+    <footer>{% block sidebar_footer %}{% endblock %}</footer>
   </nav>
 </aside>
 {% endblock %}

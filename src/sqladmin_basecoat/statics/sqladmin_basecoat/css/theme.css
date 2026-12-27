@@ -215,6 +215,22 @@
     background-color: color-mix(in oklab, var(--_tone) 5%, var(--card));
     border-color: color-mix(in oklab, var(--_tone) 30%, transparent);
   }
+  /* A text in the colour of its name, as the styles that fill a badge and the one that does not both have it */
+  .badge:is(.bg-success, .bg-danger, .bg-blue, [class*="text-bg-"]) {
+    --_tone: var(--tblr-link-color);
+
+    color: var(--_tone);
+    background-color: color-mix(in oklab, var(--_tone) 8%, transparent);
+  }
+  .badge:is(.bg-success, .text-bg-success) {
+    --_tone: var(--success);
+  }
+  .badge.text-bg-warning {
+    --_tone: var(--warning);
+  }
+  .badge:is(.bg-danger, .text-bg-danger) {
+    --_tone: var(--destructive-text);
+  }
   .breadcrumb {
     gap: 0.5rem;
   }
@@ -396,9 +412,20 @@
     &:focus-visible {
       box-shadow: 0 0 0 2px var(--sidebar-ring);
     }
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
   .brand-logo {
     max-block-size: 2rem;
+  }
+  .sidebar > nav > footer {
+    font-size: 0.875rem;
+
+    &:empty {
+      display: none;
+    }
   }
   /* It is always "expanded" on a wide window, which is not worth a mark. */
   [data-sidebar-toggle][aria-expanded="true"]:not(:hover) {
@@ -507,6 +534,20 @@
 
     :is(.btn, .btn-group) {
       vertical-align: top;
+    }
+  }
+  /* The buttons below a form are as wide as their texts, in every language. On a phone a long text has two lines. */
+  form > .row:has(> * > .btn-group) > * {
+    flex: 0 0 auto;
+    inline-size: auto;
+    max-inline-size: 100%;
+
+    .btn {
+      block-size: auto;
+      min-block-size: var(--control-height);
+      max-inline-size: 100%;
+      padding-block: 0.125rem;
+      white-space: normal;
     }
   }
   .card-footer > p {
