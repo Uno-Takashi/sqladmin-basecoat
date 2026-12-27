@@ -35,6 +35,7 @@ promises.
   second frame
 - The focus on the button that closes a dialog or a message can be seen
 - The focus in the search field and in the path of the JSON editor can be seen
+- The arrows in the toolbar of CKEditor are no longer above the top bar when a form is scrolled
 - Buttons of TinyMCE that cannot be used, such as "Undo" in an own toolbar, look disabled
 - The page does not scroll by itself for users who asked their system for less motion
 - With a light accent such as `lime` or `amber`, the text of a button under the pointer can be read, as with every accent
@@ -42,8 +43,11 @@ promises.
 - The text of the button "Delete" can be read better in the dark scheme, and the icon to copy a value with every accent
 - In own templates, buttons such as `btn-success` and `btn-outline-danger` have the colour of their name. The text of `btn-success`
   could not be seen
-- In own pages, a `badge` with `bg-success`, `bg-danger`, `bg-blue` or one of the `text-bg-*` classes has a text in the colour of
-  its name. It could not be read with some of them, and with none in the style `sera`
+- In own pages, a `badge` with `bg-success`, `bg-danger`, `text-bg-success`, `text-bg-warning` or `text-bg-danger` has a text in
+  the colour of its name, and one with `bg-blue` or `text-bg-primary` in that of a link. It could not be read with some of
+  them, and with none in the style `sera`
+- A `badge` with a name of Tabler, such as `bg-success` or `bg-green`, can also be read with `text-white` or `text-dark`, and
+  `text-white` on a background of your own is white in the dark scheme too
 - A text in the block `sidebar_footer` has the size and the edge of the menu, and a title that is too long ends with dots
 - The buttons below a form are as wide as their texts. In long languages one covered another, or was wider than a phone
 - A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`
