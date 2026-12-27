@@ -25,7 +25,7 @@ from sqladmin_basecoat.theme import Style
 sys.path.insert(0, str(Path(__file__).parent.parent / "example"))
 
 PARTS = 2  # processes per variant
-WORKERS = 4  # processes at a time; with more, pages time out in Firefox
+WORKERS = 4  # processes at a time
 VARIANTS = ["light", "dark", "light-mobile", "dark-mobile"]
 THEMES = ["basecoat", "core"]
 BROWSERS = ["chromium", "firefox", "webkit"]

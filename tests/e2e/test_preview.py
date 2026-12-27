@@ -96,6 +96,12 @@ def test_searching_and_saving_need_a_server(books, status):
     expect(status).to_contain_text(MISSING)
 
 
+def test_forms_need_a_server(books, status):
+    books.goto(books.url.replace("/list/", "/edit/1/"))
+    books.get_by_role("button", name="Save", exact=True).click()
+    expect(status).to_contain_text(MISSING)
+
+
 def test_deleting_needs_a_server(books, status):
     books.locator("tbody tr").first.get_by_label("Delete").click()
     books.locator("#modal-delete-button").click()

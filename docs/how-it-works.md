@@ -44,7 +44,7 @@ Basecoat cannot lose a rule without a sign. The other ways that were considered 
 | `tabler-compat.css` | Class names of Tabler and Bootstrap that Basecoat has nothing for | `compat`, `compat-utilities` |
 | `sqladmin-compat.css` | More of them, which only sqladmin uses | `compat`, `compat-utilities` |
 | `theme.css` | The shell, the login page, and where Basecoat meets the markup of sqladmin | `base`, `compat`, `basecoat`, `admin` |
-| `icons.css` | The icons, built | `base` |
+| `icons.css` | The icons, built | `base`, their pictures none |
 | `widgets-compat.css` | Select2, flatpickr, TinyMCE, the JSON editor | none |
 | `sqladmin-widgets.css` | sqladmin's `main.css`, CKEditor 5, TinyMCE 6, Quill, Summernote | none |
 
