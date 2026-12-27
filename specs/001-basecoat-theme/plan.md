@@ -10,7 +10,7 @@ Tabler's script stays, Tabler's stylesheet is left out, and a build moves the ru
 
 ## Technical Context
 
-**Language/Version**: Python 3.10 to 3.14; JavaScript and CSS. The build with Node.js is for developers only
+**Language/Version**: Python 3.10 to 3.15; JavaScript and CSS. The build with Node.js is for developers only
 
 **Dependencies**: sqladmin 0.34. Built from: basecoat-css 1.5.2, Lucide 1.96, Tailwind CSS 4.3. Development: uv, nox,
 ruff, Playwright, axe
