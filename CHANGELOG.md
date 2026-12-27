@@ -17,8 +17,8 @@ promises.
 - A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
   light colours
 - With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, the number of the page,
-  and the focus of every control can be seen, and cards, open menus and dialogs have an edge. The entries of a menu no longer
-  look as if each one had the focus
+  what is chosen in a list or a calendar, and the focus of every control can be seen, and cards, open menus and dialogs have an
+  edge. The entries of a menu no longer look as if each one had the focus
 - The link to skip the navigation, the first stop of the Tab key, is no longer behind the menu
 - Nothing slides for users who asked their system for less motion
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
@@ -34,6 +34,8 @@ promises.
 - The dialogs of Summernote look like the others: the main button is filled, texts are beside their checkboxes, and there is no
   second frame
 - The focus on the button that closes a dialog or a message can be seen
+- The focus in the search field and in the path of the JSON editor can be seen
+- Buttons of TinyMCE that cannot be used, such as "Undo" in an own toolbar, look disabled
 - The page does not scroll by itself for users who asked their system for less motion
 - With a light accent such as `lime` or `amber`, the text of a button under the pointer can be read, as with every accent
 - With a colour such as `yellow` as the base, quiet text can be read
