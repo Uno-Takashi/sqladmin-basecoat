@@ -63,7 +63,8 @@ def test_accent_sets_primary_in_both_modes():
     theme = build_theme(accent="blue")
     assert theme.light["primary"] == PALETTES["blue"]["600"]
     assert theme.dark["primary"] == PALETTES["blue"]["500"]
-    assert theme.light["ring"] == theme.light["primary"]
+    for tokens in (theme.light, theme.dark):
+        assert tokens["primary"] == tokens["ring"] == tokens["sidebar-primary"] == tokens["sidebar-ring"]
     # A text is a step of the same scale, if that can be read.
     assert theme.light["primary-foreground"] == PALETTES["blue"]["50"]
     assert theme.dark["primary-foreground"] == "#000000"
