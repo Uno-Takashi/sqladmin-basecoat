@@ -28,6 +28,8 @@ promises.
 - The menus and dialogs of TinyMCE and the dialogs of the JSON editor have the colours of the theme, so they are dark in dark
   mode. The page behind a dialog of TinyMCE is darker, no longer white
 - The entries in the menus of the JSON editor have no box in another colour
+- The dialogs of Summernote look like the others: the main button is filled, texts are beside their checkboxes, and there is no
+  second frame
 - The focus on the button that closes a dialog or a message can be seen
 - The page does not scroll by itself for users who asked their system for less motion
 - With a light accent such as `lime` or `amber`, the text of a button under the pointer can be read, as with every accent
