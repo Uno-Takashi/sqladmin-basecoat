@@ -100,8 +100,36 @@
     line-height: 1;
     text-align: center;
   }
-  .btn.btn-danger {
-    color: var(--destructive-text);
+  .btn:is(.btn-primary, .btn-blue, .btn-green, .btn-group > :first-child):hover {
+    background-color: var(--primary-hover);
+  }
+  .btn.btn-link:is(*, :hover) {
+    color: var(--tblr-link-color);
+    background-color: transparent;
+  }
+  .btn-success,
+  .btn-outline-success {
+    --_tone: var(--success);
+    --_fill: transparent;
+  }
+  .btn-info,
+  .btn-outline-info {
+    --_tone: var(--info);
+  }
+  .btn-warning,
+  .btn-outline-warning {
+    --_tone: var(--warning);
+  }
+  .btn-danger,
+  .btn-ghost-danger,
+  .btn-outline-danger {
+    --_tone: var(--destructive-text);
+  }
+  .btn:is(
+      .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger,
+      [class*="btn-outline-"]:not(.btn-outline-primary, .btn-outline-secondary, .btn-outline-light)
+    ):is(*, :hover) {
+    color: var(--_tone);
   }
   .page-item {
     margin: 0;

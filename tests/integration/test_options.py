@@ -30,7 +30,7 @@ def test_the_style_without_options(client):
 def test_colours_and_radius(make_admin):
     text = page(make_admin, accent="teal", radius="0", tokens={"dark": {"card": "#101010"}})
     style = text.partition("<style>")[2].partition("</style>")[0]
-    assert "--radius:0;" in style
+    assert "--radius:0px;" in style
     assert "--card:#101010;" in style
     assert "--primary:" in style
     assert "&" not in style
