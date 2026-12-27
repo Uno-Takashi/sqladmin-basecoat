@@ -31,7 +31,9 @@ with the same password, may only do a part of it.
 | `E2E_BROWSER=firefox uv run pytest tests/e2e -n 3` | In another browser: `firefox` or `webkit`, the engine of Safari |
 | `uv run pytest -n0 -k name` | One test, without parallel processes, for debugging |
 | `uv run nox` | Every supported Python, the lowest version of sqladmin and the wheel, against the built package |
-| `uv run nox -s e2e` | The browser tests in all three browsers |
+| `uv run nox -s coverage` | One report of all versions that `nox` has run, in `build/coverage` |
+| `uv run nox -s e2e` | The browser tests in all three browsers, without the editors |
+| `uv run nox -s editors` | The tests of the editors, which come from the servers of others |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
 
 The browser tests go through every state of the screenshots, light and dark, on a wide window and on a phone, and check
@@ -39,6 +41,9 @@ each with axe. A test fails when a page reports an error in the console.
 
 CI runs them in Chromium, Firefox and WebKit. On your computer, start no more than four browsers at a time, and three of
 Firefox: with more, pages time out.
+
+CI runs the other tests on every supported Python, and fails when they reach less than 95 % of the lines and branches. The
+[report of `main`](https://uno-takashi.github.io/sqladmin-basecoat/coverage/) is published with the preview.
 
 CI also looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check
 before a push, run it outside the container:

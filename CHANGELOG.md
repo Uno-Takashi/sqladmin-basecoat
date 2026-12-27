@@ -29,6 +29,7 @@ promises.
 - The entries in the menus of the JSON editor have no box in another colour
 - The focus on the button that closes a dialog or a message can be seen
 - The page does not scroll by itself for users who asked their system for less motion
+- Python 3.15 is supported
 
 ## 1.0.0 (2026-12-26)
 

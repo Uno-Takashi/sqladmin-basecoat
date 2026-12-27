@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/Uno-Takashi/sqladmin-basecoat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Uno-Takashi/sqladmin-basecoat/actions/workflows/ci.yml?query=branch%3Amain)
 [![PyPI](https://img.shields.io/pypi/v/sqladmin-basecoat)](https://pypi.org/project/sqladmin-basecoat/)
+[![Coverage](https://img.shields.io/endpoint?url=https://uno-takashi.github.io/sqladmin-basecoat/coverage/badge.json)](https://uno-takashi.github.io/sqladmin-basecoat/coverage/)
 
 A theme for [sqladmin](https://github.com/smithyhq/sqladmin), the admin for SQLAlchemy models in FastAPI and Starlette
 applications, in the design of [Basecoat](https://basecoatui.com), which brings the looks of shadcn/ui to plain HTML.
