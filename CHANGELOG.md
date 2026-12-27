@@ -12,11 +12,12 @@ promises.
 - A page to which one goes back has the colour scheme and the menu that were chosen since. The buttons for the colour scheme also
   follow a choice in another window
 - The menu only remembers the categories that somebody opened, not the one of the open page
-- On a phone, the menu no longer opens by itself after the phone was turned twice
+- On a phone, the menu no longer opens by itself after the phone was turned twice, and the Tab key no longer stops at a closed
+  category
 - A page on paper is as wide as the paper: the menu had left an empty margin. Icons are printed, and a dark page is printed in the
   light colours
-- With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, and the focus of
-  every control can be seen, and cards, open menus and dialogs have an edge. The entries of a menu no longer look as if each
+- With the contrast themes of Windows, icons, switches, the current entry and the arrows of the menu, the number of the page,
+  and the focus of every control can be seen, and cards, open menus and dialogs have an edge. The entries of a menu no longer look as if each
   one had the focus
 - The link to skip the navigation, the first stop of the Tab key, is no longer behind the menu
 - Nothing slides for users who asked their system for less motion
